@@ -5,11 +5,11 @@ touch $file
 mock commandline \* ""
 mock commandline "--current-token --replace --" "echo \$argv"
 
-set --export GIT_CONFIG_COUNT 2
-set --export GIT_CONFIG_KEY_0 status.branch
-set --export GIT_CONFIG_VALUE_0 true
-set --export GIT_CONFIG_KEY_1 status.relativePaths
-set --export GIT_CONFIG_VALUE_1 false
+set -x GIT_CONFIG_COUNT 2
+set -x GIT_CONFIG_KEY_0 status.branch
+set -x GIT_CONFIG_VALUE_0 true
+set -x GIT_CONFIG_KEY_1 status.relativePaths
+set -x GIT_CONFIG_VALUE_1 false
 
 # the branch line starts with ##
 set fzf_git_status_opts --nth=1 "--filter=##"

@@ -1,7 +1,7 @@
 # helper function for _fzf_search_directory and _fzf_search_git_status
 function _fzf_preview_file --argument-names file_path --description "Print a preview for the given file based on its file type."
     # prevent preview commands from mistaking the path for an option
-    if string match --quiet -- '-*' $file_path
+    if string match -q -- '-*' $file_path
         set file_path ./$file_path
     end
 
@@ -15,7 +15,7 @@ function _fzf_preview_file --argument-names file_path --description "Print a pre
 
         _fzf_preview_file "$target_path"
     else if test -f "$file_path" # regular file
-        if set --query fzf_preview_file_cmd
+        if set -q fzf_preview_file_cmd
             # escape file_path so that eval treats it as a single arg and doesn't execute any of it
             eval "$fzf_preview_file_cmd $(string escape -- $file_path)"
         else
@@ -25,7 +25,7 @@ function _fzf_preview_file --argument-names file_path --description "Print a pre
             $bat_cmd --style=numbers --color=always --decorations=always "$file_path"
         end
     else if test -d "$file_path" # directory
-        if set --query fzf_preview_dir_cmd
+        if set -q fzf_preview_dir_cmd
             # see above
             eval "$fzf_preview_dir_cmd $(string escape -- $file_path)"
         else

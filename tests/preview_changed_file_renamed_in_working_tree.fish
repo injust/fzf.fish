@@ -8,7 +8,7 @@ git add --intent-to-add $renamed_path
 set output (_fzf_preview_changed_file " R \"$orig_path\" -> $renamed_path")
 
 # "aaaaaaaaaa" is the first line in the file
-string match --entire --quiet $added_line $output &&
+string match -q --entire $added_line $output &&
     not string match --entire aaaaaaaaaa $output
 @test "shows only the modifications made to a file renamed in the working tree" $status -eq 0
 

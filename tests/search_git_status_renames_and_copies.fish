@@ -6,6 +6,6 @@ mock git -c "echo \$status_line" # git status is called with -c options before t
 set fzf_git_status_opts --select-1
 
 for status_line in "R  old.txt -> new.txt" " R old.txt -> new.txt" "C  old.txt -> new.txt"
-    set --global status_line $status_line
+    set -g status_line $status_line
     @test "outputs only the new path for '$status_line'" (_fzf_search_git_status) = new.txt
 end

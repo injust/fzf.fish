@@ -3,7 +3,7 @@ function _fzf_search_directory --description "Search the current directory. Repl
     # Debian-based distros install fd as fdfind and the fd package is something else, so
     # check for fdfind first. Fall back to "fd" for a clear error message.
     set -f fd_cmd (command -v fdfind || command -v fd  || echo "fd")
-    set -f --append fd_cmd --color=always $fzf_fd_opts
+    set -fa fd_cmd --color=always $fzf_fd_opts
 
     set -f fzf_arguments --multi --ansi $fzf_directory_opts
     # --tokens-expanded expands variables and ~ and removes quotes. Unlike eval, it doesn't execute command
@@ -12,13 +12,13 @@ function _fzf_search_directory --description "Search the current directory. Repl
 
     # If the current token is a directory and has a trailing slash,
     # then use it as fd's base directory.
-    if string match --quiet -- "*/" "$token" && test -d "$token"
-        set --append fd_cmd --base-directory=$token
+    if string match -q -- "*/" "$token" && test -d "$token"
+        set -a fd_cmd --base-directory=$token
         # use the directory name as fzf's prompt to indicate the search is limited to that directory
-        set --prepend fzf_arguments --prompt="Directory $token> " --preview="_fzf_preview_file $(string escape -- $token){}"
+        set -p fzf_arguments --prompt="Directory $token> " --preview="_fzf_preview_file $(string escape -- $token){}"
         set -f file_paths_selected $token($fd_cmd 2>/dev/null | _fzf_wrapper $fzf_arguments)
     else
-        set --prepend fzf_arguments --prompt="Directory> " --query="$token" --preview='_fzf_preview_file {}'
+        set -p fzf_arguments --prompt="Directory> " --query="$token" --preview='_fzf_preview_file {}'
         set -f file_paths_selected ($fd_cmd 2>/dev/null | _fzf_wrapper $fzf_arguments)
     end
 
@@ -26,5 +26,5 @@ function _fzf_search_directory --description "Search the current directory. Repl
         commandline --current-token --replace -- (string escape -- $file_paths_selected | string join ' ')
     end
 
-    commandline --function repaint
+    commandline -f repaint
 end
