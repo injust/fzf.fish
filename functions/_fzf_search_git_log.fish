@@ -17,7 +17,7 @@ function _fzf_search_git_log --description "Search the output of git log and pre
             _fzf_wrapper --ansi \
                 --multi \
                 --scheme=history \
-                --prompt="Git Log> " \
+                --prompt="[Git Log] ❯" \
                 --preview=$preview_cmd \
                 --query=(commandline --current-token) \
                 --header="Ctrl+Alt+A to toggle raw mode (dim non-matches)" \

@@ -15,11 +15,11 @@ function _fzf_search_directory --description "Search the current directory. Repl
     if string match -q -- "*/" "$token" && test -d "$token"
         set -a fd_cmd --base-directory=$token
         # use the directory name as fzf's prompt to indicate the search is limited to that directory
-        set -p fzf_arguments --prompt="Directory $token> " --preview="_fzf_preview_file $(string escape -- $token){}"
+        set -p fzf_arguments --prompt="[Directory] ❯$token" --preview="_fzf_preview_file $(string escape -- $token){}"
         # fd outputs paths relative to its base directory
         set -f path_prefix $token
     else
-        set -p fzf_arguments --prompt="Directory> " --query="$token" --preview='_fzf_preview_file {}'
+        set -p fzf_arguments --prompt="[Directory] ❯" --query="$token" --preview='_fzf_preview_file {}'
         set -f path_prefix ""
     end
 
