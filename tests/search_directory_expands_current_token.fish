@@ -16,12 +16,12 @@ function search_from --argument-names command_line
 end
 
 set -g target tests
-@test "expands variables in base directory" (search_from 'probe $target/') = "--prompt=Directory tests/> "
-@test "expands ~ in base directory" (search_from "probe ~/") = "--prompt=Directory $HOME/> "
-@test "removes quotes" "$(search_from 'probe "file 1.txt"')" = "--prompt=Directory> "\n"--query=file 1.txt"
-@test "tolerates unclosed quotes" "$(search_from 'probe "file 1')" = "--prompt=Directory> "\n"--query=file 1"
-@test "tolerates wildcards without matches" "$(search_from 'probe *.nonexistent')" = "--prompt=Directory> "\n"--query=*.nonexistent"
-@test "has an empty query if there is no token" "$(search_from 'probe ')" = "--prompt=Directory> "\n"--query="
+@test "expands variables in base directory" (search_from 'probe $target/') = "--prompt=[Directory] ❯tests/"
+@test "expands ~ in base directory" (search_from "probe ~/") = "--prompt=[Directory] ❯$HOME/"
+@test "removes quotes" "$(search_from 'probe "file 1.txt"')" = "--prompt=[Directory] ❯"\n"--query=file 1.txt"
+@test "tolerates unclosed quotes" "$(search_from 'probe "file 1')" = "--prompt=[Directory] ❯"\n"--query=file 1"
+@test "tolerates wildcards without matches" "$(search_from 'probe *.nonexistent')" = "--prompt=[Directory] ❯"\n"--query=*.nonexistent"
+@test "has an empty query if there is no token" "$(search_from 'probe ')" = "--prompt=[Directory] ❯"\n"--query="
 
 set executed_file (mktemp -u)
 search_from "probe \$(touch $executed_file)" >/dev/null
