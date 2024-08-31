@@ -4,12 +4,12 @@ function _fzf_extract_git_status_paths --argument-names path_status --descriptio
     # git quotes any path containing a space, so an unquoted path ends at the next space
     set -f quoted_paths (
         string sub --start 4 -- $path_status |
-        string match --all --regex '"(?:[^"\\\\]|\\\\.)*"|[^ ]+' |
+        string match -r --all '"(?:[^"\\\\]|\\\\.)*"|[^ ]+' |
         string match --invert -- '->'
     )
 
     for path in $quoted_paths
-        if string match --quiet -- '"*' $path
+        if string match -q -- '"*' $path
             # git escapes quoted paths the way C does, which is what %b decodes and string unescape does not
             printf '%b\n' (string sub --start 2 --end -1 -- $path)
         else

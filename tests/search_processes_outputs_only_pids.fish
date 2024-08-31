@@ -10,12 +10,12 @@ end
 # Simulate selecting the first two processes by giving fzf one at a time to automatically select.
 # --filter would select all of them at once, but fzf ignores --accept-nth in filter mode before 0.68.0.
 function fzf
-    read --local header
+    read -l header
     for i in 1 2
-        read --local process
+        read -l process
         printf '%s\n' $header $process | command fzf --select-1 --exit-0 $argv
     end
 end
 
-string match --regex --quiet '^\d+ \d+$' "$(_fzf_search_processes)"
+string match -rq '^\d+ \d+$' "$(_fzf_search_processes)"
 @test "outputs only the pids of all selected processes, separated by spaces" $status -eq 0

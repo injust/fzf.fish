@@ -5,7 +5,7 @@ touch $files
 mock commandline \* ""
 # print one path per line, parsed the way fish would parse the command line
 mock commandline "--current-token --replace --" "eval printf '%s\\\\n' \$argv"
-set --export --append FZF_DEFAULT_OPTS "--exact --filter='filename'"
+set -xa FZF_DEFAULT_OPTS "--exact --filter='filename'"
 
 set actual (_fzf_search_git_status)
 @test "outputs paths that fish parses as the selected files" "$(string join \n $actual | sort | string collect)" = "$(string join \n $files | sort | string collect)"

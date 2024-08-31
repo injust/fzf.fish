@@ -2,7 +2,7 @@
 # _fzf_search_directory reads a real command line without needing an interactive session
 complete --command probe --no-files --arguments "(_fzf_search_directory)"
 
-set --global fzf_args_file (mktemp)
+set -g fzf_args_file (mktemp)
 function fzf
     printf '%s\n' $argv >$fzf_args_file
     return 1
@@ -12,10 +12,10 @@ end
 function search_from --argument-names command_line
     echo -n >$fzf_args_file
     complete -C "$command_line" 2>&1 >/dev/null
-    string match --regex -- '^--(?:query|prompt)=.*' <$fzf_args_file
+    string match -r -- '^--(?:query|prompt)=.*' <$fzf_args_file
 end
 
-set --global target tests
+set -g target tests
 @test "expands variables in base directory" (search_from 'probe $target/') = "--prompt=Directory tests/> "
 @test "expands ~ in base directory" (search_from "probe ~/") = "--prompt=Directory $HOME/> "
 @test "removes quotes" "$(search_from 'probe "file 1.txt"')" = "--prompt=Directory> "\n"--query=file 1.txt"

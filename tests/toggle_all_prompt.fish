@@ -1,4 +1,4 @@
-set --export FZF_PROMPT "Directory> "
+set -x FZF_PROMPT "Directory> "
 @test "adds the prefix if it's missing" "$(_fzf_toggle_all_prompt)" = "[all] Directory> "
 
 set FZF_PROMPT "[all] Directory> "

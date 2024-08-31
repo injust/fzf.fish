@@ -15,23 +15,23 @@ mock commandline \* ""
 # Instead of opening fzf, simulate hitting the toggle key twice: first to toggle on, then to toggle off.
 # After each hit, append the resulting prompt to $prompts and the resulting list of files to $lists.
 function fzf
-    set --global prompts
-    set --global lists
+    set -g prompts
+    set -g lists
 
     # extract the two commands that the key executes: cmds[1] outputs the new prompt and cmds[2] the new list
     set bind_regex '^--bind=ctrl-alt-a:transform-prompt\(([^)]*)\)\+reload:(.*)'
-    set cmds (string match --regex --groups-only -- $bind_regex $argv)
+    set cmds (string match -rg -- $bind_regex $argv)
 
     # like fzf, export the current prompt to the commands
-    set --local --export FZF_PROMPT (string match --regex --groups-only -- '^--prompt=(.*)' $argv)
-    set --global original_prompt $FZF_PROMPT
+    set -lx FZF_PROMPT (string match -rg -- '^--prompt=(.*)' $argv)
+    set -g original_prompt $FZF_PROMPT
 
     for i in 1 2
         # the prompt must be updated first because the command that reloads the list depends on it
         set FZF_PROMPT (eval $cmds[1])
-        set --append prompts $FZF_PROMPT
+        set -a prompts $FZF_PROMPT
         # remove the ANSI escape codes added by fd
-        set --append lists (eval $cmds[2] | string replace --all --regex '\e\[[\d;]*m' '' | sort | string join ' ')
+        set -a lists (eval $cmds[2] | string replace -r --all '\e\[[\d;]*m' '' | sort | string join ' ')
     end
 end
 
@@ -48,7 +48,7 @@ _fzf_search_directory
 set fzf_fd_opts --hidden --no-ignore --exclude=visible
 _fzf_search_directory
 @test "toggling respects fzf_fd_opts" "$lists[1]" = ".hidden .ignore ignored"
-set --erase fzf_fd_opts
+set -e fzf_fd_opts
 
 # search the current directory, which is what happens when the current token isn't a directory
 set token ""

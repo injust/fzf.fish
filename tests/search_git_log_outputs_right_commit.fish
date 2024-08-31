@@ -10,7 +10,7 @@ end
 # Simulate selecting every commit by giving fzf one at a time to automatically select.
 # --filter would select all of them at once, but fzf ignores --accept-nth in filter mode before 0.68.0.
 function fzf
-    while read --local commit
+    while read -l commit
         echo $commit | command fzf --select-1 --exit-0 $argv
     end
 end

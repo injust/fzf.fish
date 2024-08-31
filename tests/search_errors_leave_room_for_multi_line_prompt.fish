@@ -16,6 +16,6 @@ end
 cd (mktemp -d) # not a git repository
 for cmd in _fzf_search_git_log _fzf_search_git_status _fzf_search_variables
     set output ($cmd 2>&1)
-    @test "$cmd outputs an error" (string match --quiet "*$cmd*" -- $output[1]) $status -eq 0
+    @test "$cmd outputs an error" (string match -q "*$cmd*" -- $output[1]) $status -eq 0
     @test "$cmd leaves room for the prompt after the error" (count $output) -eq 3
 end

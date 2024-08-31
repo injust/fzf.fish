@@ -8,7 +8,7 @@ printf "%s" "- cmd: echo 'name\nkey │ value'
 
 mock commandline "--replace --" "echo \$argv"
 mock commandline \* ""
-set --export --append FZF_DEFAULT_OPTS --select-1
+set -xa FZF_DEFAULT_OPTS --select-1
 
 set actual (_fzf_search_history)
 # newlines don't appear in what is passed to the mock of commandline --replace --

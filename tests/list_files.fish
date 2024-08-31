@@ -1,6 +1,6 @@
 # pass echo instead of an fd command to see which arguments it's executed with
 
-set --export FZF_PROMPT "Directory> "
+set -x FZF_PROMPT "Directory> "
 @test "executes the command as is if the prompt doesn't have the prefix" "$(_fzf_list_files echo --color=always)" = --color=always
 
 set FZF_PROMPT "[all] Directory> "

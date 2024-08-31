@@ -3,7 +3,7 @@ function _fzf_search_git_status --description "Search the output of git status. 
         __fish_echo echo '_fzf_search_git_status: Not in a git repository.'
     else
         set -f preview_cmd '_fzf_preview_changed_file {}'
-        if set --query fzf_diff_highlighter
+        if set -q fzf_diff_highlighter
             set preview_cmd "$preview_cmd | $fzf_diff_highlighter"
         end
 
@@ -30,12 +30,12 @@ function _fzf_search_git_status --description "Search the output of git status. 
 
             for line in $selected_lines
                 # for renames and copies, use the new path
-                set --append selected_paths (_fzf_extract_git_status_paths $line)[-1]
+                set -a selected_paths (_fzf_extract_git_status_paths $line)[-1]
             end
 
             commandline --current-token --replace -- (string escape -- $selected_paths | string join ' ')
         end
 
-        commandline --function repaint
+        commandline -f repaint
     end
 end

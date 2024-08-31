@@ -5,7 +5,7 @@ function _fzf_search_history --description "Search command history. Replace the 
         builtin history merge
     end
 
-    if not set --query fzf_history_time_format
+    if not set -q fzf_history_time_format
         # Reference https://devhints.io/strftime to understand strftime format symbols
         set -f fzf_history_time_format "%m-%d %H:%M:%S"
     end
@@ -23,7 +23,7 @@ function _fzf_search_history --description "Search command history. Replace the 
             --scheme=history \
             --prompt="History> " \
             --query=(commandline) \
-            --preview="string replace --regex '$time_prefix_regex' '' -- {} | fish_indent --ansi" \
+            --preview="string replace -r '$time_prefix_regex' '' -- {} | fish_indent --ansi" \
             --preview-window="bottom:3:wrap" \
             --header="Ctrl+Alt+A to toggle raw mode (dim non-matches)" \
             --bind="ctrl-alt-a:toggle-raw+transform-prompt(_fzf_raw_mode_prompt)" \
@@ -34,8 +34,8 @@ function _fzf_search_history --description "Search command history. Replace the 
     if test $status -eq 0
         # Remove timestamps from the entries selected. Pass entries as arguments because string would treat
         # each line of a multi-line command as a separate entry if they were piped in.
-        commandline --replace -- (string replace --regex $time_prefix_regex '' -- $entries_selected)
+        commandline --replace -- (string replace -r $time_prefix_regex '' -- $entries_selected)
     end
 
-    commandline --function repaint
+    commandline -f repaint
 end
