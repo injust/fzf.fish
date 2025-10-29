@@ -1,6 +1,6 @@
 # helper function for _fzf_search_directory
 # args should be an fd command, e.g. fd --color=always
-function _fzf_list_files --description "Execute the given fd command, including hidden and ignored files if fzf's current prompt has the [all] prefix."
+function _fzf_list_files --description="Execute the given fd command, including hidden and ignored files if fzf's current prompt has the [all] prefix."
     set -f fd_cmd $argv
     if string match -q '[all] *' -- $FZF_PROMPT
         set -a fd_cmd --hidden --no-ignore --exclude=.git

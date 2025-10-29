@@ -3,7 +3,7 @@
 # MM functions/_fzf_preview_changed_file.fish
 #  D README.md
 # R  LICENSE -> "New License"
-function _fzf_preview_changed_file --argument-names path_status --description "Show the git diff of the given file."
+function _fzf_preview_changed_file --argument-names path_status --description="Show the git diff of the given file."
     # no need to quote when referencing $path because fish does not perform word splitting
     # https://fishshell.com/docs/current/fish_for_bash_users.html
     set -f paths (_fzf_extract_git_status_paths $path_status)
@@ -11,8 +11,8 @@ function _fzf_preview_changed_file --argument-names path_status --description "S
     set -f path $paths[-1]
     # first letter of short format shows index, second letter shows working tree
     # https://git-scm.com/docs/git-status/2.35.0#_short_format
-    set -f index_status (string sub --length 1 $path_status)
-    set -f working_tree_status (string sub --start 2 --length 1 $path_status)
+    set -f index_status (string sub --length=1 $path_status)
+    set -f working_tree_status (string sub --start=2 --length=1 $path_status)
 
     set -f diff_opts --color=always
 
