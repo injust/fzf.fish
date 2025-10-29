@@ -1,5 +1,5 @@
 # helper function for _fzf_search_directory and _fzf_search_git_status
-function _fzf_preview_file --argument-names file_path --description "Print a preview for the given file based on its file type."
+function _fzf_preview_file --argument-names file_path --description="Print a preview for the given file based on its file type."
     # prevent preview commands from mistaking the path for an option
     if string match -q -- '-*' $file_path
         set file_path ./$file_path

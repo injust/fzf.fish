@@ -1,4 +1,4 @@
-function _fzf_search_git_log --description "Search the output of git log and preview commits. Replace the current token with the selected commit hash."
+function _fzf_search_git_log --description="Search the output of git log and preview commits. Replace the current token with the selected commit hash."
     if not git rev-parse --git-dir >/dev/null 2>&1
         __fish_echo echo '_fzf_search_git_log: Not in a git repository.'
     else
@@ -25,7 +25,7 @@ function _fzf_search_git_log --description "Search the output of git log and pre
         if test $status -eq 0
             set -f commit_hashes
             for line in $selected_log_lines
-                set -f abbreviated_commit_hash (string split --fields 1 " " $line)
+                set -f abbreviated_commit_hash (string split --fields=1 " " $line)
                 set -f full_commit_hash (git rev-parse $abbreviated_commit_hash)
                 set -a commit_hashes $full_commit_hash
             end
