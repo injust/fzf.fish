@@ -1,6 +1,6 @@
 function _fzf_search_git_status --description="Search the output of git status. Replace the current token with the selected file paths."
     if not git rev-parse --git-dir >/dev/null 2>&1
-        __fish_echo echo '_fzf_search_git_status: Not in a git repository.'
+        __fish_echo echo '_fzf_search_git_status: Not in a git repository.' >&2
     else
         set -f preview_cmd '_fzf_preview_changed_file {}'
         if set -q fzf_diff_highlighter
