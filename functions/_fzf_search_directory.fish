@@ -12,7 +12,7 @@ function _fzf_search_directory --description="Search the current directory. Repl
 
     # If the current token is a directory and has a trailing slash,
     # then use it as fd's base directory.
-    if string match -q -- "*/" "$token" && test -d "$token"
+    if string match -q -- "*/" "$token"; and test -d "$token"
         set -a fd_cmd --base-directory=$token
         # use the directory name as fzf's prompt to indicate the search is limited to that directory
         set -p fzf_arguments --prompt="[Directory] ❯$token" --preview="_fzf_preview_file $(string escape -- $token){}"
