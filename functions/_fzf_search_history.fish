@@ -27,6 +27,7 @@ function _fzf_search_history --description="Search command history. Replace the 
             --preview-window="bottom:3:wrap" \
             --header="Ctrl+Alt+A to toggle raw mode (dim non-matches)" \
             --bind="ctrl-alt-a:toggle-raw+transform-prompt(_fzf_raw_mode_prompt)" \
+            --delimiter=│ \
             $fzf_history_opts |
         string split0
     )
