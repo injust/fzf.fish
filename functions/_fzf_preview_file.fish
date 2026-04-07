@@ -21,7 +21,7 @@ function _fzf_preview_file --description="Print a preview for the given file bas
         else
             # Debian-based distros install bat as batcat, so check for batcat first.
             # Fall back to "bat" for a clear error message.
-            set -f bat_cmd (command -v batcat; or command -v bat; or echo "bat")
+            set -f bat_cmd (command -s batcat; or command -s bat; or echo "bat")
             $bat_cmd --style=numbers --color=always --decorations=always "$file_path"
         end
     else if test -d "$file_path" # directory
