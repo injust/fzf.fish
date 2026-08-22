@@ -17,5 +17,5 @@ function fzf
     end
 end
 
-string match -rq '^\d+ \d+$' "$(_fzf_search_processes)"
+_fzf_search_processes | string match -rq '^\d+ \d+$'
 @test "outputs only the pids of all selected processes, separated by spaces" $status -eq 0
