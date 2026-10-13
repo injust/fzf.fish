@@ -17,7 +17,7 @@ function _fzf_preview_file --description="Print a preview for the given file bas
     else if test -f "$file_path" # regular file
         if set -q fzf_preview_file_cmd
             # escape file_path so that eval treats it as a single arg and doesn't execute any of it
-            eval "$fzf_preview_file_cmd $(string escape -- $file_path)"
+            eval $fzf_preview_file_cmd (string escape -- $file_path)
         else
             # Debian-based distros install bat as batcat, so check for batcat first.
             # Fall back to "bat" for a clear error message.
@@ -27,7 +27,7 @@ function _fzf_preview_file --description="Print a preview for the given file bas
     else if test -d "$file_path" # directory
         if set -q fzf_preview_dir_cmd
             # see above
-            eval "$fzf_preview_dir_cmd $(string escape -- $file_path)"
+            eval $fzf_preview_dir_cmd (string escape -- $file_path)
         else
             # -A list hidden files as well, except for . and ..
             # -F helps classify files by appending symbols after the file name
