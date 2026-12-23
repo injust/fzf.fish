@@ -1,0 +1,3 @@
+[submodule "tests/_resources/clownfish"]
+	path = tests/_resources/clownfish
+	url = https://github.com/IlanCosman/clownfish.git
