@@ -8,7 +8,7 @@ function fzf
     set -g prompts
 
     # extract the command that the key executes to output the new prompt
-    set bind_regex '^--bind=ctrl-alt-a:toggle-raw\+transform-prompt\((.*)\)$'
+    set bind_regex '^--bind=ctrl-a:toggle-raw\+transform-prompt\((.*)\)$'
     set prompt_cmd (string match -rg -- $bind_regex $argv)
 
     # like fzf, export the current prompt to the command

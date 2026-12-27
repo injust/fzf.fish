@@ -19,7 +19,7 @@ function fzf
     set -g lists
 
     # extract the two commands that the key executes: cmds[1] outputs the new prompt and cmds[2] the new list
-    set bind_regex '^--bind=ctrl-alt-a:transform-prompt\(([^)]*)\)\+reload:(.*)'
+    set bind_regex '^--bind=ctrl-a:transform-prompt\(([^)]*)\)\+reload:(.*)'
     set cmds (string match -rg -- $bind_regex $argv)
 
     # like fzf, export the current prompt to the commands

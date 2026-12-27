@@ -29,8 +29,7 @@ function _fzf_search_directory --description="Search the current directory. Repl
     set -f reload_cmd _fzf_list_files (string escape -- $fd_cmd)
     # reload must be last and use a colon because reload_cmd can contain parentheses
     set -p fzf_arguments \
-        --header="Ctrl+Alt+A to toggle hidden and ignored files" \
-        --bind="ctrl-alt-a:transform-prompt(_fzf_toggle_all_prompt)+reload:$reload_cmd"
+        --bind="ctrl-a:transform-prompt(_fzf_toggle_all_prompt)+reload:$reload_cmd"
 
     set -f file_paths_selected $path_prefix($fd_cmd 2>/dev/null | _fzf_wrapper $fzf_arguments)
 
